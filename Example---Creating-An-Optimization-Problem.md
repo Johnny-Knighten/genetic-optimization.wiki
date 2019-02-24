@@ -2,7 +2,7 @@ This is an example of creating an optimization problem to be used by the genetic
 
 ## The Example Problem
 
-For this example we will use the problem of optimizing a function. To make this problem more constrained, we will focus on functions with a single independent variable and a single variable ie(the mapping from R -> R). Some example of this functions are: f(x)= x^2, f(x)=log(1/x), f(x)=x^4. To make the problem even more constrained we will only focus on minimization.
+For this example we will use the problem of optimizing a function. To make this problem more constrained, we will focus on functions with a single independent variable and a single variable ie(the mapping from R -> R). Some example of this functions are: f(x)= x^2, f(x)=log(1/x), f(x)=x^4. To make the problem even more constrained we will only focus on minimization and we will only search for solutions over a range.
 
 ## Step 1: Representing An Individual
 
@@ -10,16 +10,28 @@ An individual represents one member of the population used in the genetic optimi
 
 For our example problem our guesses are just a single value of x. Given a value of x we can plug it into the desired function and get its output. Our goal is the minimization of outputs. So are class that represents the individual needs to store a single value that represents a x value. 
 
-If the class that represents an individual is simple you can just use the provided Individual class; however, if the individual is more complicated than just storing simple values you may want to extend Individual. Even if your data is simple it may still be beneficial to extend Individual and override methods such as toString().
+If the class that represents an individual is simple you can just use the provided Individual class; however, if the individual is more complicated than just storing simple values you may want to extend Individual. Even if your data is simple it may still be beneficial to extend Individual and to gain A constructor and override methods such as toString().
 
-Here is an example of creating an Individual for our problem with x=5.0:
+Here is the individual class for the example problem.
 ```java
-Individual<Double> individual = new Individual<>();
-individual.setGenes(5.0);
+public class OneVarFunctionIndividual extends Individual<Double>{
+
+    public OneVarFunctionIndividual(double xValue) {
+        this.setGenes(xValue);
+    }
+
+    @Override
+    public String toString() {
+        return Double.toString(this.getGenes());
+    }
+}
 ```
 
 ## Step 2.1 - Create Boilerplate For Problem Class
 
+First, we will create the class that represents the optimization problem. You simply need to create a class that implements the IGenOptimizeProblem interface.
+
+Here is the boilerplate for this problem:
 ```java
 public class OptimizeFuncProblem implements IGenOptimizeProblem<Individual> {
 
@@ -55,3 +67,63 @@ public class OptimizeFuncProblem implements IGenOptimizeProblem<Individual> {
 }
 
 ```
+
+## 2.2 Create A Constructor
+
+
+
+Every problem is going to need three pieces of information: the function to minimize, the beginning of the search range, and the end of the search range. Each of these items will be given to the constructor. 
+
+Since this library uses Java 8 we can take advantage of lambdas to represent the function. To take advantage of lambda first we need to create a functional interface.
+```java
+public interface IOneVarRealValuedFunction {
+    public double findYGivenX(double xValue);
+}
+```
+
+We name it IOneVarRealValuedFunction because the output is a real value and the input will be a single real value(aka R->R).
+
+Now we can create the constructor.
+
+```java
+private double minDomain;
+private double maxDomain;
+private IOneVarRealValuedFunction function;
+private Random random;
+
+public OptimizeFuncProblem(double minDomain, double maxDomain, IOneVarRealValuedFunction function) {
+    this.minDomain = minDomain;
+    this.maxDomain = maxDomain;
+    this.function = function;
+    this.random = new Random();
+}
+```
+
+Note: minDomain and maxDomain are the smallest and largest number in the search range.
+
+
+## 2.3 Generate An Initial Population
+
+```java
+@Override
+public List<OneVarFunctionIndividual> generateInitialPopulation(int populationSize) {
+List<OneVarFunctionIndividual> initialPopulation = this.random.doubles(populationSize, minDomain, maxDomain)
+            .mapToObj(x -> new OneVarFunctionIndividual(x))
+            .collect(Collectors.toList());
+
+    return initialPopulation;
+}
+
+```
+
+
+## 2.4 Calculate Fitness
+
+```java
+@Override
+    public void calculateFitness(List<OneVarFunctionIndividual> population) {
+        population.stream().forEach(individual -> individual.setFitness(function.findYGivenX(individual.getGenes())));
+        Collections.sort(population); // Sort Now To Make selection() More Efficient
+    }
+```
+
