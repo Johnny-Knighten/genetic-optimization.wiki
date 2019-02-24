@@ -68,7 +68,7 @@ public class OptimizeFuncProblem implements IGenOptimizeProblem<Individual> {
 
 ```
 
-## 2.2 Create A Constructor
+## 2.2 - Create A Constructor
 
 
 
@@ -102,7 +102,7 @@ public OptimizeFuncProblem(double minDomain, double maxDomain, IOneVarRealValued
 Note: minDomain and maxDomain are the smallest and largest number in the search range.
 
 
-## 2.3 Generate An Initial Population
+## 2.3 - Generate An Initial Population
 
 ```java
 @Override
@@ -115,7 +115,7 @@ public List<OneVarFunctionIndividual> generateInitialPopulation(int populationSi
 ```
 
 
-## 2.4 Calculate Fitness
+## 2.4 - Calculate Fitness
 
 ```java
 @Override
@@ -125,7 +125,7 @@ public void calculateFitness(List<OneVarFunctionIndividual> population) {
 }
 ```
 
-## 2.5 Get Best Individual
+## 2.5 - Get Best Individual
 
 Population was just sorted in ascending order and we want to minimize so grab first element in population.
 
@@ -136,7 +136,7 @@ public OneVarFunctionIndividual getBestIndividual(List<OneVarFunctionIndividual>
 }
 ```
 
-## 2.6 Perform Selection Of Top Individuals
+## 2.6 - Perform Selection Of Top Individuals
 
 Since population is sorted we just remove the a set percentage from the back of the population
 
@@ -152,7 +152,7 @@ public List<OneVarFunctionIndividual> selection(List<OneVarFunctionIndividual> p
 ```
 
 
-## 2.7 Cross The Selected Individuals
+## 2.7 - Cross The Selected Individuals
 
 First we grab random genes from the sub population, specifically we grab twice as many random genes as the desired population size. Then we take pairs of the randomly selected genes and cross the genes by just taking the average of the two.
 
@@ -171,7 +171,7 @@ public List<OneVarFunctionIndividual> crossover(List<OneVarFunctionIndividual> s
 ```
 
 
-## 2.8 Mutate Genes
+## 2.8 - Mutate Genes
 
 ```java
 @Override
