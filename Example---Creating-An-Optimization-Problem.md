@@ -91,11 +91,11 @@ private double maxDomain;
 private IOneVarRealValuedFunction function;
 private Random random;
 
-public OptimizeFuncProblem(double minDomain, double maxDomain, IOneVarRealValuedFunction function) {
+public OptimizeFuncProblem(double minDomain, double maxDomain, IOneVarRealValuedFunction function, Random random) {
     this.minDomain = minDomain;
     this.maxDomain = maxDomain;
     this.function = function;
-    this.random = new Random();
+    this.random = random;
 }
 ```
 
