@@ -13,7 +13,50 @@ For our example problem our guesses are just a single value of x. Given a value 
 If the class that represents an individual is simple you can just use the provided Individual class; however, if the individual is more complicated than just storing simple values you may want to extend Individual. Even if your data is simple it may still be beneficial to extend Individual and override methods such as toString().
 
 Here is an example of creating an Individual for our problem with x=5.0:
-```
+```java
 Individual<Double> individual = new Individual<>();
 individual.setGenes(5.0);
+```
+
+## Step 2.1 - Create Boilerplate For Problem Class
+
+```java
+public class OptimizeFuncProblem implements IGenOptimizeProblem<Individual> {
+
+    public static void main(String[] args) {
+        Individual<Double> individual = new Individual<>();
+        individual.setGenes(5.0);
+    }
+
+    @Override
+    public List<Individual> generateInitialPopulation(int populationSize) {
+        return null;
+    }
+
+    @Override
+    public void calculateFitness(List<Individual> population) {
+
+    }
+
+    @Override
+    public Individual getBestIndividual(List<Individual> population) {
+        return null;
+    }
+
+    @Override
+    public List<Individual> selection(List<Individual> population, double selectionPercent) {
+        return null;
+    }
+
+    @Override
+    public List<Individual> crossover(List<Individual> subPopulation, int populationSize) {
+        return null;
+    }
+
+    @Override
+    public void mutate(List<Individual> population, double mutationProb) {
+
+    }
+}
+
 ```
