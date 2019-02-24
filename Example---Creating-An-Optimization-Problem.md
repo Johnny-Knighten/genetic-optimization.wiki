@@ -107,11 +107,9 @@ Note: minDomain and maxDomain are the smallest and largest number in the search 
 ```java
 @Override
 public List<OneVarFunctionIndividual> generateInitialPopulation(int populationSize) {
-List<OneVarFunctionIndividual> initialPopulation = this.random.doubles(populationSize, minDomain, maxDomain)
-            .mapToObj(x -> new OneVarFunctionIndividual(x))
+    return this.random.doubles(populationSize, minDomain, maxDomain)
+            .mapToObj(OneVarFunctionIndividual::new)
             .collect(Collectors.toList());
-
-    return initialPopulation;
 }
 
 ```
@@ -121,9 +119,72 @@ List<OneVarFunctionIndividual> initialPopulation = this.random.doubles(populatio
 
 ```java
 @Override
-    public void calculateFitness(List<OneVarFunctionIndividual> population) {
-        population.stream().forEach(individual -> individual.setFitness(function.findYGivenX(individual.getGenes())));
-        Collections.sort(population); // Sort Now To Make selection() More Efficient
-    }
+public void calculateFitness(List<OneVarFunctionIndividual> population) {
+    population.stream().forEach(individual -> individual.setFitness(function.findYGivenX(individual.getGenes())));
+    Collections.sort(population); // Sort Now To Make selection() More Efficient
+}
 ```
+
+## 2.5 Get Best Individual
+
+Population was just sorted in ascending order and we want to minimize so grab first element in population.
+
+```java
+@Override
+public OneVarFunctionIndividual getBestIndividual(List<OneVarFunctionIndividual> population) {
+    return population.get(0);
+}
+```
+
+## 2.6 Perform Selection Of Top Individuals
+
+Since population is sorted we just remove the a set percentage from the back of the population
+
+```java
+@Override
+public List<OneVarFunctionIndividual> selection(List<OneVarFunctionIndividual> population, double selectionPercent) {
+    int amountToRemove = (int) Math.floor((1-selectionPercent) * population.size());
+
+    return IntStream.rangeClosed(0, population.size()-amountToRemove-1)
+            .mapToObj(population::get)
+            .collect(Collectors.toList());
+}
+```
+
+
+## 2.7 Cross The Selected Individuals
+
+First we grab random genes from the sub population, specifically we grab twice as many random genes as the desired population size. Then we take pairs of the randomly selected genes and cross the genes by just taking the average of the two.
+
+```java
+@Override
+public List<OneVarFunctionIndividual> crossover(List<OneVarFunctionIndividual> subPopulation, int populationSize) {
+    double[] genes= this.random.ints(populationSize*2,0, subPopulation.size())
+            .mapToDouble(i -> subPopulation.get(i).getGenes())
+            .toArray();
+
+    return IntStream.range(0, populationSize)
+            .mapToDouble(i -> (genes[i] + genes[i+populationSize])/2)
+            .mapToObj(OneVarFunctionIndividual::new)
+            .collect(Collectors.toList());
+}
+```
+
+
+## 2.8 Mutate Genes
+
+```java
+@Override
+public void mutate(List<OneVarFunctionIndividual> population, double mutationProb) {
+    double[] randomMut =  this.random.doubles().toArray();
+    double[] randomX = this.random.doubles(population.size(), minDomain, maxDomain).toArray();
+
+    IntStream.range(0, population.size())
+        .filter(i -> randomMut[i] < mutationProb)
+        .forEach(i -> population.get(i).setGenes(randomX[i]));
+}
+
+```
+
+
 
