@@ -33,35 +33,35 @@ First, we will create the class that represents the optimization problem. You si
 
 Here is the boilerplate for this problem:
 ```java
-public class OptimizeFuncProblem implements IGenOptimizeProblem<Individual> {
+public class MinimizeOneVarFunction implements IGenOptimizeProblem<OneVarFunctionIndividual> {
 
     @Override
-    public List<Individual> generateInitialPopulation(int populationSize) {
+    public List<OneVarFunctionIndividual> generateInitialPopulation(int populationSize) {
         return null;
     }
 
     @Override
-    public void calculateFitness(List<Individual> population) {
+    public void calculateFitness(List<OneVarFunctionIndividual> population) {
 
     }
 
     @Override
-    public Individual getBestIndividual(List<Individual> population) {
+    public OneVarFunctionIndividual getBestIndividual(List<OneVarFunctionIndividual> population) {
         return null;
     }
 
     @Override
-    public List<Individual> selection(List<Individual> population, double selectionPercent) {
+    public List<OneVarFunctionIndividual> selection(List<OneVarFunctionIndividual> population, double selectionPercent) {
         return null;
     }
 
     @Override
-    public List<Individual> crossover(List<Individual> subPopulation, int populationSize) {
+    public List<OneVarFunctionIndividual> crossover(List<OneVarFunctionIndividual> subPopulation, int populationSize) {
         return null;
     }
 
     @Override
-    public void mutate(List<Individual> population, double mutationProb) {
+    public void mutate(List<OneVarFunctionIndividual> population, double mutationProb) {
 
     }
 }
@@ -76,22 +76,22 @@ Every problem is going to need three pieces of information: the function to mini
 
 Since this library uses Java 8 we can take advantage of lambdas to represent the function. To take advantage of lambda first we need to create a functional interface.
 ```java
-public interface IOneVarRealValuedFunction {
-    public double findYGivenX(double xValue);
+public interface IOneVariableFunction {
+    public double getFuncValue(double xValue);
 }
 ```
 
-We name it IOneVarRealValuedFunction because the output is a real value and the input will be a single real value(aka R->R).
+We name it IOneVariableFunction because the output is a real value and the input will be a single real value(aka R->R).
 
 Now we can create the constructor.
 
 ```java
 private double minDomain;
 private double maxDomain;
-private IOneVarRealValuedFunction function;
+private IOneVariableFunction function;
 private Random random;
 
-public OptimizeFuncProblem(double minDomain, double maxDomain, IOneVarRealValuedFunction function, Random random) {
+public MinimizeOneVarFunction(double minDomain, double maxDomain, IOneVariableFunction function, Random random) {
     this.minDomain = minDomain;
     this.maxDomain = maxDomain;
     this.function = function;
@@ -120,7 +120,7 @@ public List<OneVarFunctionIndividual> generateInitialPopulation(int populationSi
 ```java
 @Override
 public void calculateFitness(List<OneVarFunctionIndividual> population) {
-    population.stream().forEach(individual -> individual.setFitness(function.findYGivenX(individual.getGenes())));
+    population.stream().forEach(individual -> individual.setFitness(function.getFuncValue(individual.getGenes())));
     Collections.sort(population); // Sort Now To Make selection() More Efficient
 }
 ```
