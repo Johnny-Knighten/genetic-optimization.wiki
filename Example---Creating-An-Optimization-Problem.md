@@ -23,11 +23,6 @@ individual.setGenes(5.0);
 ```java
 public class OptimizeFuncProblem implements IGenOptimizeProblem<Individual> {
 
-    public static void main(String[] args) {
-        Individual<Double> individual = new Individual<>();
-        individual.setGenes(5.0);
-    }
-
     @Override
     public List<Individual> generateInitialPopulation(int populationSize) {
         return null;
