@@ -68,7 +68,7 @@ public class MinimizeOneVarFunction implements IGenOptimizeProblem<OneVarFunctio
 
 ```
 
-## 2.2 - Create A Constructor
+## Step 2.2 - Create A Constructor
 
 
 
@@ -100,7 +100,7 @@ public MinimizeOneVarFunction(double minDomain, double maxDomain, IOneVariableFu
 Note: minDomain and maxDomain are the smallest and largest number in the search range.
 
 
-## 2.3 - Generate An Initial Population
+## Step 2.3 - Generate An Initial Population
 
 To start the optimization algorithm we need to generate a set of random data as a starting point. So we simply create a list of OneVarFunctionIndividuals with random genes(x values).
 
@@ -115,7 +115,7 @@ public List<OneVarFunctionIndividual> generateInitialPopulation(int populationSi
 ```
 
 
-## 2.4 - Calculate Fitness
+## Step 2.4 - Calculate Fitness
 
 For each individual we need to calculate its fitness and assign this fitness to the individual. In this problem we simply take an individuals genes(x value) and plug it into the function being optimized. Then we assign the functions output as the individuals fitness. For this problem we are going to sort the population by fitness after assigning all individuals their fitness value; this will make selection() and getBestIndividual() a bit easier to implement.
 
@@ -127,7 +127,7 @@ public void calculateFitness(List<OneVarFunctionIndividual> population) {
 }
 ```
 
-## 2.5 - Get Best Individual
+## Step 2.5 - Get Best Individual
 
 The population was just sorted in ascending order and we are performing minimization, so just grab first element in population. If we did not sort the population in the previous step we would have just performed as linear search to find the min.
 
@@ -138,7 +138,7 @@ public OneVarFunctionIndividual getBestIndividual(List<OneVarFunctionIndividual>
 }
 ```
 
-## 2.6 - Perform Selection Of Top Individuals
+## Step 2.6 - Perform Selection Of Top Individuals
 
 Since the population is sorted we will remove a set percentage of the population from the back of the list  of individuals. If we did not sort the population in calculateFitness(), we would have used a priority queue to find the set of individuals with the smallest fitness.
 
@@ -154,7 +154,7 @@ public List<OneVarFunctionIndividual> selection(List<OneVarFunctionIndividual> p
 ```
 
 
-## 2.7 - Cross The Selected Individuals
+## Step 2.7 - Cross The Selected Individuals
 
 First we grab random genes(x values) from the sub population, specifically we grab twice as many random genes as the desired population size. Then we take pairs of the randomly selected genes and cross the genes by just taking the average of the two x values.
 
@@ -173,7 +173,7 @@ public List<OneVarFunctionIndividual> crossover(List<OneVarFunctionIndividual> s
 ```
 
 
-## 2.8 - Mutate Genes
+## Step 2.8 - Mutate Genes
 
 Finally we will iterate over the populations and give every gene a chance to be mutated. The probability a gene will bed mutated is controlled by mutationProb which is a parameter given to the optimizer. If your gene consists of multiple values(for example a function with two variables), give each value a mutationProb chance to mutate. To clarify: it's not that there is a mutationProb chance for an individual to mutate, it's a mutationProb chance for a single gene to mutate.
 
@@ -190,7 +190,7 @@ public void mutate(List<OneVarFunctionIndividual> population, double mutationPro
 
 ```
 
-## 3 - Use The Class To Perform Minimization
+## Step 3 - Use The Class To Perform Minimization
 
 Now we put everything together and perform the minimization.
 
