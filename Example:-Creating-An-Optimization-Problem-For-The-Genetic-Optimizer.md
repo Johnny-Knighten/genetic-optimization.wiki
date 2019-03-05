@@ -76,6 +76,7 @@ Every problem is going to need three pieces of information: the function to mini
 
 Since this framework utilizes Java 8 we can take advantage of lambdas to represent the function being minimized. In order to do this, we first need to create a functional interface.
 ```java
+@FunctionalInterface
 public interface IOneVariableFunction {
     public double getFuncValue(double xValue);
 }
