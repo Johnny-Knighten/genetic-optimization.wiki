@@ -209,7 +209,7 @@ GeneticOptimization optimizer = new GeneticOptimization(problem, params);
 List<Individual> optimizationGeneration = optimizer.optimize();
 ```
 
-## Gists Of These Files
+## Gists Of These Files (Links Now Dead After Account Migration)
 
 Here are links to gists of the files created in this write up:
 * [MinimizeOneVarFunction.java](https://gist.github.com/JKnighten/8c0804da9a687f4c28532e95bee44c9f)
